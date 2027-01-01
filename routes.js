@@ -86,7 +86,7 @@ window.POSTMAN_DATA = {
     },
     {
       id: "upside-down-city",
-      name: "Upside-Down City",
+      name: "Skyline City",
       biome: "inverted-city",
       material: "Gravity Brick",
       sky: "#5b4a8a",
@@ -98,7 +98,7 @@ window.POSTMAN_DATA = {
       obstacles: 30,
       gaps: 8,
       rewardStars: 135,
-      desc: "Deliver mail in a city built on the ceiling of the sky, where falling means flying home."
+      desc: "Deliver mail on the sky road above the rooftops, where the whole city waves from below."
     },
     {
       id: "volcano-ring",
@@ -242,9 +242,9 @@ window.POSTMAN_DATA = {
     {
       id: "letter-6",
       routeId: "upside-down-city",
-      title: "Letter VI — Upside Down",
+      title: "Letter VI — Skyline",
       from: "A Stranger",
-      text: "Everything I loved ended up upside down, and somehow it still held together. Maybe we will too."
+      text: "Everything I loved is down there in the city lights, and somehow it still holds together. Maybe we will too."
     },
     {
       id: "letter-7",
@@ -288,7 +288,7 @@ window.POSTMAN_DATA = {
       accent: "#00f5d4",
       costSeals: 2,
       unlockSeals: 2,
-      desc: "Bright enough to be seen from the Upside-Down City."
+      desc: "Bright enough to be seen from the city far below."
     },
     {
       id: "whale-teal",

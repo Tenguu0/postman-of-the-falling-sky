@@ -7,16 +7,20 @@
 <meta property="og:title" content="POSTMAN OF THE FALLING SKY">
 <meta property="og:image" content="assets/cover.png">
 <style>
+@font-face{font-family:'Luckiest Guy';src:url('assets/fonts/LuckiestGuy.ttf') format('truetype');font-display:swap}
+@font-face{font-family:'Fredoka';src:url('assets/fonts/Fredoka.ttf') format('truetype');font-weight:300 700;font-display:swap}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#17102e;font-family:'Trebuchet MS',Verdana,system-ui,sans-serif;color:#fff}
+html,body{width:100%;height:100%;overflow:hidden;background:#17102e;font-family:'Fredoka','Trebuchet MS',system-ui,sans-serif;font-weight:500;color:#fff}
 #game{position:fixed;inset:0}canvas{display:block}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:16px;text-align:center}
 .hidden{display:none!important}
 #logo{background:radial-gradient(ellipse at 50% 70%,#3b2566,#120a26 70%)}
 #logo .stamp{font-size:15vw;line-height:1;animation:bob 1.2s ease-in-out infinite alternate}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-14px) rotate(3deg)}}
-h1.title{font-size:clamp(30px,7.2vw,74px);letter-spacing:2px;line-height:1.02;text-shadow:0 4px 0 #7a2d5e,0 8px 24px rgba(0,0,0,.55)}
-h1.title .gold{color:#ffd166}h1.title .pink{color:#ff7bac}
+h1.title{font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;font-size:clamp(34px,7.6vw,80px);letter-spacing:3px;line-height:1.04;
+ background:linear-gradient(180deg,#fffbe8 8%,#ffe9a8 38%,#ffb84d 62%,#ff7a45 88%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 3px 0 #8a3a1e) drop-shadow(0 6px 0 rgba(74,32,96,.85)) drop-shadow(0 12px 22px rgba(20,8,48,.55))}
+h1.title .gold,h1.title .pink{background:linear-gradient(180deg,#fff3b0,#ffd166 45%,#ff8a3d 75%,#ff5a8a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .tagline{margin-top:8px;font-size:clamp(13px,2.4vw,19px);color:#ffe9c9;text-shadow:0 2px 8px #000}
 .loadbar{width:min(420px,80vw);height:12px;border:2px solid #ffd166;border-radius:99px;margin-top:26px;overflow:hidden;background:rgba(0,0,0,.4)}
 .loadbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7bac,#ffd166);transition:width .25s}
@@ -28,16 +32,16 @@ h1.title .gold{color:#ffd166}h1.title .pink{color:#ff7bac}
 #hudTop{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:clamp(12px,2.2vw,17px)}
 .pill{background:rgba(20,10,48,.72);border:1.5px solid rgba(255,209,102,.75);border-radius:99px;padding:6px 14px;backdrop-filter:blur(3px)}
 .menuBtns{margin-top:auto;display:flex;gap:14px;flex-wrap:wrap;justify-content:center;padding-bottom:2vh}
-button{font-family:inherit;cursor:pointer;border:none;border-radius:18px;font-weight:900;letter-spacing:1px;color:#2a1440;background:linear-gradient(180deg,#ffe29a,#ffb84d);box-shadow:0 6px 0 #a85b1e,0 12px 24px rgba(0,0,0,.45);padding:16px 34px;font-size:clamp(17px,3vw,24px)}
+button{font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;cursor:pointer;border:none;border-radius:18px;font-weight:900;letter-spacing:1px;color:#2a1440;background:linear-gradient(180deg,#ffe29a,#ffb84d);box-shadow:0 6px 0 #a85b1e,0 12px 24px rgba(0,0,0,.45);padding:16px 34px;font-size:clamp(17px,3vw,24px)}
 button:active{transform:translateY(4px);box-shadow:0 2px 0 #a85b1e}
 button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba(0,0,0,.5);border:2px solid rgba(255,209,102,.6)}
 #deliverBtn{animation:pulse 1.6s infinite}
 #nextTarget{margin-top:12px;font-size:clamp(13px,2.4vw,18px);color:#fff;background:rgba(20,10,48,.7);padding:8px 18px;border-radius:99px;border:1.5px dashed #ff7bac}
 #routes{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center;margin-top:10px;max-width:96vw;overflow-x:auto;padding:4px;scrollbar-width:none}#routes::-webkit-scrollbar{display:none}
-.chip{padding:7px 11px;font-size:13px;white-space:nowrap;border-radius:99px;background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:none;border:2px solid rgba(255,255,255,.25)}
+.chip{font-family:'Fredoka',sans-serif;font-weight:600;letter-spacing:.4px;padding:7px 11px;font-size:13px;white-space:nowrap;border-radius:99px;background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:none;border:2px solid rgba(255,255,255,.25)}
 .chip.sel{border-color:#ffd166;color:#ffd166}.chip.lock{opacity:.42}
 .panel{position:fixed;inset:0;z-index:20;background:rgba(14,7,36,.92);overflow-y:auto;padding:20px 14px 40px}
-.panel h2{font-size:clamp(24px,5vw,40px);color:#ffd166;letter-spacing:2px;text-align:center}
+.panel h2{font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;font-size:clamp(24px,5vw,40px);color:#ffd166;letter-spacing:2px;text-align:center}
 .panel .sub{text-align:center;color:#d9ccff;margin:6px 0 18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;max-width:1050px;margin:0 auto}
 .card{background:linear-gradient(160deg,rgba(70,44,140,.9),rgba(34,20,78,.95));border:2px solid rgba(255,209,102,.45);border-radius:18px;padding:16px}
@@ -49,7 +53,7 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
 #prog{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:min(560px,72vw);height:14px;background:rgba(0,0,0,.5);border:2px solid #ffd166;border-radius:99px;overflow:hidden}
 #prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff7bac,#ffd166)}
 #prog b{position:absolute;right:2px;top:-4px;font-size:15px}
-#toast{position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:clamp(20px,4.6vw,38px);font-weight:900;color:#ffd166;text-shadow:0 3px 0 #7a2d5e,0 6px 18px #000;opacity:0;transition:opacity .25s;text-align:center;width:94vw}
+#toast{font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;position:absolute;top:18%;left:50%;transform:translateX(-50%);font-size:clamp(20px,4.6vw,38px);font-weight:900;color:#ffd166;text-shadow:0 3px 0 #7a2d5e,0 6px 18px #000;opacity:0;transition:opacity .25s;text-align:center;width:94vw}
 #prompt{position:absolute;bottom:24%;left:50%;transform:translateX(-50%);background:rgba(20,10,48,.82);border:2px solid #ffd166;border-radius:16px;padding:10px 22px;font-size:clamp(15px,3vw,22px);font-weight:800;opacity:0;transition:opacity .25s;text-align:center;max-width:92vw}
 .touch{position:absolute;bottom:16px;pointer-events:auto;width:84px;height:84px;border-radius:50%;font-size:34px;padding:0;background:rgba(30,16,66,.72);color:#ffd166;border:2.5px solid rgba(255,209,102,.8);box-shadow:0 6px 18px rgba(0,0,0,.5)}
 #btnL{left:16px}#btnR{left:116px}
@@ -57,7 +61,7 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
 #btnPause{position:absolute;top:76px;right:12px;pointer-events:auto;padding:8px 16px;font-size:15px;border-radius:99px}
 #result{background:rgba(14,7,36,.78)}
 #result .box{background:linear-gradient(165deg,#3d2478,#1d1145);border:3px solid #ffd166;border-radius:26px;padding:28px 34px;max-width:min(620px,94vw);box-shadow:0 24px 60px rgba(0,0,0,.6)}
-#result h2{font-size:clamp(26px,5.4vw,44px);color:#ffd166}
+#result h2{font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;font-size:clamp(26px,5.4vw,44px);color:#ffd166}
 #seals{font-size:44px;letter-spacing:10px;margin:10px 0}
 #resLines{font-size:clamp(15px,2.8vw,19px);line-height:1.65;color:#f2eaff}
 #letterBox{margin-top:14px;background:rgba(255,244,214,.96);color:#4a2c14;border-radius:14px;padding:14px 18px;font-style:italic;font-size:16px;line-height:1.55}
@@ -85,7 +89,7 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
 <div id="lobby" class="screen hidden">
   <div id="hudTop"><span class="pill" id="resPill">⭐ 0</span><span class="pill" id="progPill">📦 0/8</span></div>
   <h1 class="title" style="margin-top:4vh;font-size:clamp(24px,5vw,48px)">POSTMAN<br><span class="gold">OF THE</span> <span class="pink">FALLING SKY</span></h1>
-  <div class="tagline">Cartoon sky roads. Flip gravity. Deliver the little sun.</div>
+  <div class="tagline">City below. Sky road above. Flip gravity, deliver the little sun.</div>
   <div id="nextTarget"></div>
   <div id="routes"></div>
   <div class="menuBtns">
@@ -178,7 +182,7 @@ var skyMat=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(380,24,16),skyMat));
 /* starfield */
 (function(){var n=700,pos=new Float32Array(n*3);for(var i=0;i<n;i++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),r=340;
- pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=Math.abs(r*Math.cos(ph))*.8-40;pos[i*3+2]=r*Math.sin(ph)*Math.sin(th)}
+ pos[i*3]=r*Math.sin(ph)*Math.cos(th);pos[i*3+1]=36+Math.abs(r*Math.cos(ph))*.72;pos[i*3+2]=r*Math.sin(ph)*Math.sin(th)}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  scene.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xfff6d8,size:1.6,sizeAttenuation:false,fog:false})));})();
 /* ---------- truck (the character) ---------- */
@@ -339,7 +343,11 @@ function buildRoute(r){
  clearWorld();route=r;
  var B=BIOME[r.biome]||BIOME.forest;
  scene.fog=new THREE.Fog(new THREE.Color(r.fog),95,300);
- skyMat.uniforms.top.value.set(r.sky).lerp(new THREE.Color(0x1f8fe0),.45);skyMat.uniforms.mid.value.set(r.fog).lerp(new THREE.Color(0x8fd4ff),.35);skyMat.uniforms.bot.value.set(r.accent);
+ /* Layout rule (Zulfan 2 Jan 2027): city below, sky above — always.
+    Sky dome: bright sky on top, pale horizon, warm city haze at the bottom. */
+ skyMat.uniforms.top.value.set(0x1f9be0).lerp(new THREE.Color(r.sky),.22);
+ skyMat.uniforms.mid.value.set(0xa8e2ff).lerp(new THREE.Color(r.fog),.3);
+ skyMat.uniforms.bot.value.set(0xffb37a).lerp(new THREE.Color(r.accent),.35);
  var rnd=seededRand(1234+r.length);
  var accentHex=new THREE.Color(r.accent).getHex();
  var roadMat=mat(new THREE.Color(r.road).getHex()),accentMat=basic(accentHex),
@@ -355,7 +363,9 @@ function buildRoute(r){
         trunk:[],canopy:[],canopy2:[],rock:[],disc:[],house:[],roof:[],door:[],win:[],
         cloud:[],lamp:[],bulb:[],sign:[],signBoard:[],mail:[],mailPost:[],
         mushStem:[],mushCap:[],crystal:[],balloon:[],basket:[],bird:[],hang:[],snowcap:[],
-        curbR:[],curbW:[],dash:[],tuft:[],chimney:[],vine:[],edge:[]};
+        curbR:[],curbW:[],dash:[],tuft:[],chimney:[],vine:[],edge:[],
+        bldgA:[],bldgB:[],bldgC:[],bldgRoof:[],bldgWin:[],bldgSign:[],awning:[],
+        pillar:[],cityGround:[],sidewalk:[]};
  function put(list,x,y,z,sx,sy,sz,ry,rx,rz){L[list].push([x,y,z,sx,sy,sz,ry||0,rx||0,rz||0])}
  function tree(x,y,z,k,flip){
    var d=flip?-1:1;
@@ -372,6 +382,30 @@ function buildRoute(r){
    put('win',x+Math.cos(ry)*1.24*k,y+d*1.5*k,z-Math.sin(ry)*1.24*k,.55*k,.55*k,.12*k,ry+Math.PI/2);
    put('win',x-Math.cos(ry)*1.24*k,y+d*1.5*k,z+Math.sin(ry)*1.24*k,.55*k,.55*k,.12*k,ry+Math.PI/2);
    put('chimney',x+.7*k,y+d*3.4*k,z-.5*k,k,k,k);}
+ /* City below: upright buildings rising from the city ground (y=-7)
+    beside the floor road. Tops stay below the sky road so the upper
+    half of the screen is always sky. Windows face the road. */
+ function cityBuilding(x,z,w,h,d,side){
+   var top=h-7,list=['bldgA','bldgB','bldgC'][Math.floor(rnd()*3)];
+   put(list,x,h/2-7,z,w,h,d);
+   put('bldgRoof',x,top+.22,z,w+.5,.45,d+.5);
+   if(rnd()<.55)put('chimney',x+(rnd()-.5)*w*.5,top+.8,z+(rnd()-.5)*d*.5,1.4,1.4,1.4);
+   if(rnd()<.4)put('bldgSign',x-side*(w/2+.18),Math.min(top-1.2,1.6+rnd()*2),z,.36,1.5+rnd()*1.6,2.6+rnd()*2);
+   put('awning',x-side*(w/2+.55),-.6,z,1.1,.22,d*.72);
+   var rows=Math.max(2,Math.floor((h-3)/1.9)),cols=Math.max(2,Math.floor(d/1.7));
+   for(var ri=0;ri<rows;ri++)for(var ci2=0;ci2<cols;ci2++){
+     if(rnd()<.22)continue;
+     put('bldgWin',x-side*(w/2+.07),-4.6+ri*1.9,
+       z-d/2+(ci2+.5)*(d/cols),.14,1.05,.95);}
+   var colsZ=Math.max(2,Math.floor(w/1.7));
+   for(var rj=0;rj<rows;rj++)for(var cj=0;cj<colsZ;cj++){
+     if(rnd()<.25)continue;
+     put('bldgWin',x-w/2+(cj+.5)*(w/colsZ),-4.6+rj*1.9,z+d/2+.07,.95,1.05,.14);}
+ }
+ function cloudPuff(x,y,z,k){
+   for(var c=0;c<3;c++)put('cloud',x+(c-1)*2.1*k,y+Math.abs(c-1)*-.45*k+rnd()*.4,
+     z+(rnd()-.5)*1.5,(2.1+rnd()*1.1)*k,(1.55+rnd()*.6)*k,(1.9+rnd()*.8)*k);
+ }
  function island(x,y,z,k,flip){
    var d=flip?-1:1;
    put('disc',x,y,z,4.6*k,1*k,4.6*k);
@@ -394,27 +428,28 @@ function buildRoute(r){
    [['floor',0,gapFloor[i]],['ceil',CEIL_Y,gapCeil[i]]].forEach(function(side){
      if(side[2])return;
      var fl=side[0]==='floor',base=side[1],d=fl?1:-1;
-     var slab=new THREE.Mesh(slabGeo,fl?roadMat:mat(0xffe9c9));
+     var slab=new THREE.Mesh(slabGeo,fl?roadMat:mat(0xdff4ff));
      slab.position.set(0,base+(fl?-.35:.35),z);world.add(slab);
      [-1,1].forEach(function(sd){
-       put('grass',sd*(ROAD_W/2-.45),base+d*.22,z,1,.5,1);
+       if(fl)put('grass',sd*(ROAD_W/2-.45),base+d*.22,z,1,.5,1);
+       else put('cloud',sd*(ROAD_W/2-.45),base+d*.3,z+(rnd()-.5)*SEG*.6,1.5,.85,2.6);
        put('edge',sd*(ROAD_W/2-1.02),base+d*.045,z,1,1,1);
        for(var cb=0;cb<4;cb++)put((cb+i)%2?'curbR':'curbW',
          sd*(ROAD_W/2-.35),base+d*.3,z-SEG/2+SEG/8+cb*SEG/4,1,1,1);
        put('rail',sd*(ROAD_W/2-.35),base+d*.95,z,1,1,1);
        put('fence',sd*(ROAD_W/2-.35),base+d*.62,z-SEG/4,1,1,1);
        put('fence',sd*(ROAD_W/2-.35),base+d*.62,z+SEG/4,1,1,1);
-       for(var f=0;f<3;f++)put(rnd()<.55?'flower':'flower2',
+       if(fl){for(var f=0;f<3;f++)put(rnd()<.55?'flower':'flower2',
          sd*(ROAD_W/2-.45)+(rnd()-.5)*.6,base+d*.55,z+(rnd()-.5)*SEG,1,1,1);
        if(rnd()<.8)put('bush',sd*(ROAD_W/2-.5),base+d*.55,z+(rnd()-.5)*SEG,
          .55+rnd()*.4,.45+rnd()*.3,.55+rnd()*.4);
        if(rnd()<.7)put('stone',sd*(ROAD_W/2-1.15),base+d*.14,z+(rnd()-.5)*SEG,
-         .4+rnd()*.35,.22,.4+rnd()*.3,rnd()*3);
+         .4+rnd()*.35,.22,.4+rnd()*.3,rnd()*3);}
      });
      put('stripe',0,base+d*.05,z,1,1,1);
      [-1.85,1.85].forEach(function(lx){for(var dsh=0;dsh<3;dsh++)
        put('dash',lx,base+d*.045,z-SEG/2+3.4+dsh*6.6,1,1,1);});
-     for(var tf=0;tf<4;tf++){var tsd=rnd()<.5?-1:1;
+     for(var tf=0;tf<4&&fl;tf++){var tsd=rnd()<.5?-1:1;
        put('tuft',tsd*(ROAD_W/2-.45)+(rnd()-.5)*.7,base+d*.62,
          z+(rnd()-.5)*SEG,.8+rnd()*.7,.7+rnd()*.8,.8+rnd()*.7,rnd()*3);}
      if(i%3===0){var sd2=i%6===0?-1:1; /* lamp post */
@@ -429,32 +464,33 @@ function buildRoute(r){
        tree(sd4*(ROAD_W/2+1.6),-.4,z+(rnd()-.5)*8,.85+rnd()*.5,false);
        put('disc',sd4*(ROAD_W/2+1.6),-.75,z,2.6,.7,2.6);}
    });
-   if(!gapCeil[i]&&i%2===0){var vsd=rnd()<.5?-1:1;
-     put('vine',vsd*(ROAD_W/2+.3),CEIL_Y+1.6,z+(rnd()-.5)*SEG,1,1.6+rnd()*1.6,1,rnd()*3);}
-   /* busy sky: near island every segment, far island + mountains, clouds */
-   var sideS=i%2?1:-1;
-   island(sideS*(16+rnd()*11),-3+rnd()*13,z-rnd()*12,.85+rnd()*.75,false);
-   if(i%2===0)island(-sideS*(19+rnd()*13),4+rnd()*15,z-rnd()*14,.7+rnd()*.7,rnd()<.3);
-   if(i%3===0){var mx=(rnd()<.5?-1:1)*(42+rnd()*30),mz2=z-rnd()*20,mh=22+rnd()*12,my=-8+rnd()*5;
-     put('rock',mx,my,mz2,13+rnd()*7,mh,13+rnd()*7,rnd()*3);
-     put('snowcap',mx,my+mh*.4,mz2,4.6,6,4.6);}
-   var clx=(rnd()-.5)*58,cly=-9+rnd()*6,clz=z+(rnd()-.5)*14;
-   for(var c=0;c<3;c++)put('cloud',clx+(c-1)*2.4,cly+Math.abs(c-1)*-.5+rnd()*.5,clz+(rnd()-.5)*1.6,
-     2.2+rnd()*1.2,1.7+rnd()*.7,2+rnd());
-   if(i%2===1)for(var c2=0;c2<2;c2++)put('cloud',(rnd()<.5?-1:1)*(17+rnd()*22),
-     19+rnd()*8,z+(rnd()-.5)*16,2+rnd()*1.4,1.5+rnd()*.7,1.8+rnd());
+   /* CITY BELOW: ground, sidewalks, elevated-road pillars, buildings
+      lining both sides of the floor road, park trees between them. */
+   put('cityGround',0,-7.35,z,1,1,1);
+   [-1,1].forEach(function(sd){
+     put('sidewalk',sd*(ROAD_W/2+2.6),-6.85,z,1,1,1);
+     if(!gapFloor[i])put('pillar',sd*(ROAD_W/2-1.1),-3.6,z,1,1,1);
+     cityBuilding(sd*(17+rnd()*3.5),z+(rnd()-.5)*7,6+rnd()*3,9+rnd()*3.5,7+rnd()*5,sd);
+     if(i%2===0)cityBuilding(sd*(27+rnd()*7),z+(rnd()-.5)*12,8+rnd()*4,11.5+rnd()*4.5,9+rnd()*6,sd);
+     if(i%3===1)cityBuilding(sd*(42+rnd()*12),z+(rnd()-.5)*16,10+rnd()*5,13.5+rnd()*5.5,11+rnd()*6,sd);
+     if(rnd()<.65)tree(sd*(9.3+rnd()*1.6),-6.9,z+(rnd()-.5)*SEG,.8+rnd()*.45,false);
+     if(rnd()<.3)house(sd*(12.2+rnd()*1.4),-6.9,z+(rnd()-.5)*SEG,1.05+rnd()*.35,sd>0?-Math.PI/2:Math.PI/2,false);
+   });
+   /* SKY ABOVE: clouds over the ceiling road, nothing hanging down. */
+   cloudPuff((rnd()-.5)*52,21+rnd()*8,z+(rnd()-.5)*14,.9+rnd()*.7);
+   if(i%2===1)cloudPuff((rnd()<.5?-1:1)*(16+rnd()*20),18.5+rnd()*6,z+(rnd()-.5)*16,.75+rnd()*.6);
+   if(i%3===2)cloudPuff((rnd()<.5?-1:1)*(9+rnd()*7),23+rnd()*7,z+(rnd()-.5)*10,.6+rnd()*.5);
    if(i%4===2){var bx=(rnd()<.5?-1:1)*(14+rnd()*14),by=13+rnd()*9; /* balloon */
      put('balloon',bx,by,z,1.7,2,1.7);put('basket',bx,by-2.5,z,1,1,1);}
    if(i%3===1)for(var bd=0;bd<3;bd++)put('bird',(rnd()-.5)*36,17+rnd()*9,z-bd*2.2,
      .55,.55,.55,rnd()*.8-.4,0,.7); /* little birds */
    if(i%5===3)put('crystal',(rnd()<.5?-1:1)*(12.5+rnd()*6),-1.5+rnd()*4,z,
      .8,2.2+rnd()*1.6,.8,rnd()*3,.25,0);
-   if(i%4===0)put('hang',(rnd()<.5?-1:1)*(8.5+rnd()*4),CEIL_Y+3.4,z,1.6,3.2,1.6,rnd()*3,Math.PI,0);
  }
  /* NPC postmen waving from roadside platforms, varied colours */
  var npcCols=[0xff5a5f,0x2bb3a3,0xffc83d,0x7a5af8,0xff8a3d,0x4a90d9,0xff7bac,0x69c93f];
  for(var ni=0;ni<10;ni++){
-   var nz=-(38+ni*(r.length-110)/10+rnd()*26),nsd=ni%2?1:-1,nceil=ni%3===2;
+   var nz=-(38+ni*(r.length-110)/10+rnd()*26),nsd=ni%2?1:-1,nceil=false;
    var npc=new THREE.Group();
    var col=mat(npcCols[ni%npcCols.length]);
    sph(npc,.52,0,.62,0,col,1,1.05,1,true);
@@ -552,6 +588,16 @@ function buildRoute(r){
  inst(new THREE.ConeGeometry(.3,.75,7),canopy2Mat,L.tuft);
  inst(new THREE.BoxGeometry(.5,1.1,.5),mat(0xb85c4a),L.chimney);
  inst(new THREE.ConeGeometry(.55,1.6,8),canopyMat,L.vine);
+ inst(new THREE.BoxGeometry(1,1,1),mat(0x7fb2e5),L.bldgA);
+ inst(new THREE.BoxGeometry(1,1,1),mat(0xffb38a),L.bldgB);
+ inst(new THREE.BoxGeometry(1,1,1),mat(0xb8a6e8),L.bldgC);
+ inst(new THREE.BoxGeometry(1,1,1),mat(0x4a3f6b),L.bldgRoof);
+ inst(new THREE.BoxGeometry(1,1,1),basic(0xffe9a8),L.bldgWin);
+ inst(new THREE.BoxGeometry(1,1,1),basic(accentHex),L.bldgSign);
+ inst(new THREE.BoxGeometry(1,1,1),mat(0xff5a8a),L.awning);
+ inst(new THREE.BoxGeometry(1.5,7,1.5),mat(0x8a93b8),L.pillar);
+ inst(new THREE.BoxGeometry(110,.7,SEG),mat(0x3d4a7a),L.cityGround);
+ inst(new THREE.BoxGeometry(4.6,.35,SEG),mat(0x9aa3c7),L.sidewalk);
  var sarch=new THREE.Group();
  [-ROAD_W/2,ROAD_W/2].forEach(function(x){
    cyl(sarch,.3,.42,CEIL_Y,x,CEIL_Y/2,0,mat(0x2bb3a3),true);
@@ -651,6 +697,7 @@ function startRoute(idx){
  P={x:0,z:6,y:0,vy:0,ceil:false,flipT:1,flipFrom:0,speed:0,steer:0,hearts:3+Math.min(2,Math.floor(upVal('armor'))),
     stars:0,hasPkg:false,damage:0,time:0,invuln:0,finished:false,bump:0,bumpCd:0,barrierWarned:false};
  truck.position.set(0,0,6);truck.rotation.set(0,0,0);
+ camera.position.set(0,4.6,17.5);camera.up.set(0,1,0);camera.lookAt(0,1.6,-8);
  $('hudRoute').textContent='📦 '+r.name;
  show('hud');state='play';
  toast(r.name+' — deliver the package! 🏁');
@@ -673,7 +720,7 @@ function updateHud(){$('hudStars').textContent='⭐ '+P.stars+(P.hasPkg?'  📦'
 function flip(){
  if(state!=='play'||P.finished)return;
  P.ceil=!P.ceil;P.flipFrom=P.y;P.flipT=0;sfx('flip');
- toast(P.ceil?'🌀 GRAVITY FLIPPED — ceiling road!':'🌀 GRAVITY FLIPPED — floor road!');
+ toast(P.ceil?'🌀 GRAVITY FLIPPED — sky road!':'🌀 GRAVITY FLIPPED — city road!');
 }
 function hurt(why){
  if(P.invuln>0||P.finished)return;
@@ -822,9 +869,9 @@ $('fsBtn').onclick=function(){audioInit();
 /* ---------- prologue ---------- */
 var proLines=[
  '📻 *krrrk* …“Last package today, little truck. Address: the sky.”',
- 'The road curls up through the clouds. A neon city hangs upside-down above you.',
+ 'The city spreads out below you. Above it, a second road runs through the sky.',
  'The package in your bed pulses with light. Its label rewrites itself: “DO NOT TURN OVER.”',
- 'Then gravity… flips. 🌀 You fall UP — onto the ceiling road.',
+ 'Then gravity… flips. 🌀 You fall UP — onto the sky road, city far below.',
  '“Press anything, postman. Deliver the little sun.” ☀'];
 var proIdx=0;
 function showPrologue(){state='prologue';show('prologue');proIdx=0;$('proText').textContent=proLines[0];sfx('radio')}
@@ -871,12 +918,19 @@ function animate(){
    if(it.userData.type==='package'&&!it.userData.taken){it.rotation.y+=dt*1.6;it.position.y=1.8+Math.sin(t*2.6)*.25}});
  var antBall=truckBody.getObjectByName('antBall');
  if(antBall)antBall.scale.setScalar(1+Math.sin(t*5)*.18);
+ if(state==='poster'){
+   menuT+=dt;
+   truck.position.set(0,0,6);truck.rotation.set(0,-.38,0);
+   truckBody.position.y=Math.sin(menuT*2.2)*.05;
+   camera.position.set(-5.2,4.3,18.5);camera.up.set(0,1,0);
+   camera.lookAt(.6,4.9,-16);glow.position.set(0,3,4);
+ }
  if(state==='lobby'||state==='garage'||state==='settings'||state==='prologue'||state==='logo'){
    menuT+=dt;
    truck.position.set(0,0,6);truck.rotation.set(0,-.42+Math.sin(menuT*.4)*.14,0);
    truckBody.position.y=Math.sin(menuT*2.2)*.07;
-   camera.position.set(-7.6+Math.sin(menuT*.25)*1.2,4.6,16.5);
-   camera.lookAt(0,2.2,-6);camera.up.set(0,1,0);
+   camera.position.set(-6.4+Math.sin(menuT*.25)*1.1,4.9,17.5);
+   camera.lookAt(.4,2.8,-8);camera.up.set(0,1,0);
    glow.position.set(0,3,4);
  }
  if(state==='play'&&!P.finished){
@@ -909,17 +963,20 @@ function animate(){
    var pkgMesh=truckBody.getObjectByName('pkg');
    if(pkgMesh){var sc=P.hasPkg?1.25:1;pkgMesh.scale.setScalar(lerp(pkgMesh.scale.x,sc,dt*4))}
    /* camera follows, rolls with gravity */
-   var camY=P.ceil?CEIL_Y-4.6:4.6;
+   /* Camera never rolls: bawah selalu kota, atas selalu langit.
+      On the sky road the truck drives upside-down at the top of the
+      screen with the city spread out below it. */
+   var camY=P.ceil?CEIL_Y-5.4:4.6;
    camera.position.x=lerp(camera.position.x,P.x*.72,dt*4);
    camera.position.y=lerp(camera.position.y,camY,dt*3.2);
    camera.position.z=P.z+11.5;
-   camera.up.y=lerp(camera.up.y,P.ceil?-1:1,Math.min(1,dt*3.4));camera.up.x=0;camera.up.z=0;
-   camera.lookAt(P.x*.9,P.ceil?CEIL_Y-1.6:1.6,P.z-14);
+   camera.up.set(0,1,0);
+   camera.lookAt(P.x*.9,P.ceil?CEIL_Y-2.4:1.6,P.z-14);
    glow.position.set(P.x,P.y+(P.ceil?-2.5:2.5),P.z-2);
    if(AU&&save.sound){try{AU.engine(true,P.speed/maxSpeed)}catch(e){}}
    /* tutorial prompts route 1 */
    if(routeIdx===0){
-     if(!flipWarned&&-P.z>route.length*.16){flipWarned=true;prompt('🌀 Road ends ahead — tap FLIP to drive the ceiling!',4200)}
+     if(!flipWarned&&-P.z>route.length*.16){flipWarned=true;prompt('🌀 Road ends ahead — tap FLIP to drive the sky road!',4200)}
      if(!pkgPrompted&&P.hasPkg){pkgPrompted=true;prompt('📦 Package aboard! Reach the 🏁 gate!',3600)}
    }
    /* gaps: falling */
@@ -947,7 +1004,7 @@ function animate(){
        u.hit=true;hurt('crash');}
    }
    if(-P.z>=route.length-2)finish(true);
-   $('speedPill').textContent='🚚 '+Math.round(P.speed*3.6)+' km/h'+(P.ceil?' · 🌀 ceiling':'');
+   $('speedPill').textContent='🚚 '+Math.round(P.speed*3.6)+' km/h'+(P.ceil?' · 🌀 sky road':' · 🏙 city road');
    updateHud();
  }
  renderer.render(scene,camera);
@@ -963,7 +1020,11 @@ var load=0,loadInt=setInterval(function(){load+=Math.random()*26+12;
  if(load>=100){clearInterval(loadInt);
    setTimeout(function(){
      var q=new URLSearchParams(location.search);
-     if(q.get('play')!==null){routeIdx=clamp(parseInt(q.get('play'))||0,0,D.routes.length-1);startRoute(routeIdx)}
+     if(q.get('poster')!==null){state='poster';
+       routeIdx=clamp(parseInt(q.get('poster'))||0,0,D.routes.length-1);gaps=buildRoute(D.routes[routeIdx]);
+       ['logo','prologue','lobby','garage','settings','hud','result'].forEach(function(id){$(id).classList.add('hidden')});
+       $('fsBtn').style.display='none';$('vignette').style.display='none';}
+     else if(q.get('play')!==null){routeIdx=clamp(parseInt(q.get('play'))||0,0,D.routes.length-1);startRoute(routeIdx);if(q.get('flip'))setTimeout(function(){flip();if(q.get('snap')){P.y=CEIL_Y;P.flipT=1;truck.position.set(P.x,CEIL_Y,P.z);truck.rotation.z=Math.PI;camera.position.set(0,CEIL_Y-5.4,P.z+11.5)}},900)}
      else if(q.get('skip')||save.seenPrologue){show('lobby');state='lobby'}
      else showPrologue()},420);}},260);
 /* debug/QC hooks */

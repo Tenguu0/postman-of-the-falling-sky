@@ -5,8 +5,9 @@ ceiling, dodge crates, collect stars, carry the warm package, and deliver the
 little sun home.
 
 Built 1 Jan 2027 on Zulfan's order (concept chosen from the "di luar nalar"
-blueprint). **Not deployed/submitted anywhere — preview only until Zulfan
-says gas.**
+blueprint). Live preview: https://tenguu0.github.io/postman-of-the-falling-sky/
+(GitHub Pages, repo Tenguu0/postman-of-the-falling-sky). Not submitted to any
+jam until Zulfan says gas.
 
 ## Play (local preview)
 
@@ -44,7 +45,7 @@ Or open `index.html` directly in a browser — everything is local
 - Logo → loading → prologue (tap-through, skippable by tapping) → minimal
   lobby (DELIVER / GARAGE / SETTINGS) → gameplay, fullscreen landscape.
 - 8 routes: Snow Ring, Neon City, Whale Desert, Undersea Road, Mushroom
-  Forest, Upside-Down City, Volcano Ring, Moon Ring — each with its own
+  Forest, Skyline City, Volcano Ring, Moon Ring — each with its own
   sky/fog/road palette, material, letter, and more gaps/obstacles.
 - Resources: ⭐ stars, 🏅 seals, 🎒 8 biome materials, 💌 8 mystery letters,
   6 upgrades × 3 levels (engine/magnet/armor/tires/tank/horn), 5 paints.
@@ -66,7 +67,7 @@ Or open `index.html` directly in a browser — everything is local
 
 - `node --check` passes for main script, `routes.js`, `audio.js`.
 - Local server smoke test: index/three/routes/audio/cover all HTTP 200.
-- Cover visually checked (title readable, truck + upside-down city + ring).
+- Cover visually checked (title readable, city below + sky above).
 - Headless Chromium screenshots verified: `qc/lobby.png`,
   `qc/gameplay.png` (Neon City), `qc/gameplay-snow.png` (Snow Ring) —
   lobby/HUD/FLIP button/truck/ceiling road all render, no console errors
@@ -104,3 +105,28 @@ Or open `index.html` directly in a browser — everything is local
   `qc/preview-gameplay-cartoon-v2.mp4` + contact sheet. Headless capture is
   frame-stepped (SwiftShader, low quality, silent); real-phone FPS on the
   realme C53 still unverified. Not deployed/submitted.
+
+## Layout + poster pass 2 Jan 2027 (Zulfan: bawah kota, atas langit; font premium)
+
+- **City below, sky above — always.** The floor road is an elevated city
+  road: upright buildings with lit windows, houses, park trees, sidewalks
+  and support pillars spread out below it. The ceiling road is a sky road:
+  cloud-white slab, cloud puffs, balloons, birds, sun/planet and stars
+  above; nothing hangs down from it. Inverted islands/houses/vines removed.
+- **Camera never rolls.** On the sky road the truck drives upside-down at
+  the top of the screen with the city far below, so the bottom of the
+  screen is always city and the top is always sky (also keeps steering
+  left/right consistent on both roads).
+- Route 6 renamed Upside-Down City -> **Skyline City** (save id unchanged).
+- **Premium fonts**: Luckiest Guy (Apache-2.0) for the super-premium title,
+  buttons and headings; Fredoka (OFL) for body/HUD. Both vendored in
+  `assets/fonts/`, loaded via @font-face. Title uses a gold gradient with
+  bevel/drop-shadow layers in-game.
+- **Poster** `assets/cover.png` rebuilt from a real 3D gameplay frame
+  (`?poster=1` hook, Neon City): city below, sky above, custom arced
+  Luckiest Guy title with gold gradient, purple bevel outline, gloss and
+  sparkles — not a template. Icon rebuilt from the same frame.
+- QC: `qc/gameplay-city-below.png`, `qc/gameplay-sky-above.png`,
+  `qc/lobby-city-sky.png`, `qc/poster-cover.png`. Headless SwiftShader
+  screenshots, no console errors beyond the ReadPixels performance note;
+  real-phone FPS on the realme C53 still unverified.

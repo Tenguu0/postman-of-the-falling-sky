@@ -66,7 +66,13 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
 #resLines{font-size:clamp(15px,2.8vw,19px);line-height:1.65;color:#f2eaff}
 #letterBox{margin-top:14px;background:rgba(255,244,214,.96);color:#4a2c14;border-radius:14px;padding:14px 18px;font-style:italic;font-size:16px;line-height:1.55}
 #vignette{position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(20,8,48,.38) 100%)}
-#speedPill{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-weight:900}
+#speedPill{position:absolute;bottom:66px;left:50%;transform:translateX(-50%);font-weight:900}
+#nitroWrap{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);width:min(340px,44vw);height:20px;background:rgba(0,0,0,.55);border:2px solid #ffb84d;border-radius:99px;overflow:hidden}
+#nitroFill{display:block;height:100%;width:35%;background:linear-gradient(90deg,#ff5e3a,#ffb84d,#ffe29a);transition:width .12s}
+#nitroWrap b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;font-size:13px;letter-spacing:2px;color:#fff;text-shadow:0 1px 4px #000}
+#powerPills{position:absolute;top:76px;left:12px;display:flex;flex-direction:column;gap:6px;font-weight:800;font-size:14px}
+#gravPill{position:absolute;top:76px;left:50%;transform:translateX(-50%);font-family:'Luckiest Guy','Fredoka',sans-serif;font-weight:400;letter-spacing:1px}
+#btnNitro{right:132px;width:88px;height:88px;font-size:16px;background:linear-gradient(180deg,#ffb84d,#ff5e3a);color:#fff;border-color:#fff}
 #fsBtn{position:fixed;right:12px;bottom:12px;z-index:30;padding:9px 16px;font-size:14px;border-radius:99px}
 @media (max-aspect-ratio:1/1){#rotate{display:flex!important}}
 #rotate{position:fixed;inset:0;z-index:50;background:#17102e;display:none;align-items:center;justify-content:center;text-align:center;font-size:22px;font-weight:800;padding:24px}
@@ -89,7 +95,7 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
 <div id="lobby" class="screen hidden">
   <div id="hudTop"><span class="pill" id="resPill">⭐ 0</span><span class="pill" id="progPill">📦 0/8</span></div>
   <h1 class="title" style="margin-top:4vh;font-size:clamp(24px,5vw,48px)">POSTMAN<br><span class="gold">OF THE</span> <span class="pink">FALLING SKY</span></h1>
-  <div class="tagline">City below. Sky road above. Flip gravity, deliver the little sun.</div>
+  <div class="tagline">Flip gravity — the whole world turns over. Nitro, shield, magnet: deliver the little sun!</div>
   <div id="nextTarget"></div>
   <div id="routes"></div>
   <div class="menuBtns">
@@ -123,9 +129,13 @@ button.ghost{background:rgba(30,16,66,.85);color:#ffe9c9;box-shadow:0 6px 0 rgba
   <div id="hudBar"><span class="pill" id="hudStars">⭐ 0</span><span class="pill" id="hudRoute"></span><span class="pill" id="hudHearts">💛💛💛</span></div>
   <div id="prog"><i id="progFill"></i><b>🏁</b></div>
   <div id="toast"></div><div id="prompt"></div>
+  <span class="pill" id="gravPill">🏙 CITY ROAD ▼</span>
+  <div id="powerPills"></div>
   <span class="pill" id="speedPill">🚚 0 km/h</span>
+  <div id="nitroWrap"><i id="nitroFill"></i><b>🔥 NITRO</b></div>
   <button id="btnPause">⏸</button>
   <button class="touch" id="btnL">◀</button><button class="touch" id="btnR">▶</button>
+  <button class="touch" id="btnNitro">NITRO<br>🔥</button>
   <button class="touch" id="btnFlip">FLIP<br>🌀</button>
 </div>
 
@@ -320,6 +330,20 @@ var paintMat=mat(0xff7a45),creamMat=mat(0xfff3d6),darkMat=mat(0x3a3358),
  });
  truckBody.userData.wheels=wheels;
 })();
+truck.scale.setScalar(.86);
+var nitroFlames=[];
+[-0.72,0.72].forEach(function(fx){
+  var fl=new THREE.Mesh(new THREE.ConeGeometry(.34,1.9,14),
+    new THREE.MeshBasicMaterial({color:0xffa53a,transparent:true,opacity:.9}));
+  fl.position.set(fx,.62,3.15);fl.rotation.x=Math.PI/2;fl.visible=false;
+  truckBody.add(fl);nitroFlames.push(fl);
+  var core=new THREE.Mesh(new THREE.ConeGeometry(.18,1.25,12),
+    new THREE.MeshBasicMaterial({color:0xfff3b0,transparent:true,opacity:.95}));
+  core.position.set(fx,.62,2.95);core.rotation.x=Math.PI/2;core.visible=false;
+  truckBody.add(core);nitroFlames.push(core);});
+var shieldBubble=new THREE.Mesh(new THREE.SphereGeometry(2.75,20,14),
+  new THREE.MeshBasicMaterial({color:0x6fe3ff,transparent:true,opacity:.22,depthWrite:false}));
+shieldBubble.position.y=1.9;shieldBubble.visible=false;truck.add(shieldBubble);
 scene.add(truck);
 /* ---------- world building: dense Cartoon 3D sky ----------
    InstancedMesh for repeated props (trees, houses, fences, flowers,
@@ -363,7 +387,7 @@ function buildRoute(r){
         trunk:[],canopy:[],canopy2:[],rock:[],disc:[],house:[],roof:[],door:[],win:[],
         cloud:[],lamp:[],bulb:[],sign:[],signBoard:[],mail:[],mailPost:[],
         mushStem:[],mushCap:[],crystal:[],balloon:[],basket:[],bird:[],hang:[],snowcap:[],
-        curbR:[],curbW:[],dash:[],tuft:[],chimney:[],vine:[],edge:[],
+        curbR:[],curbW:[],dash:[],tuft:[],chimney:[],vine:[],edge:[],arrow:[],
         bldgA:[],bldgB:[],bldgC:[],bldgRoof:[],bldgWin:[],bldgSign:[],awning:[],
         pillar:[],cityGround:[],sidewalk:[]};
  function put(list,x,y,z,sx,sy,sz,ry,rx,rz){L[list].push([x,y,z,sx,sy,sz,ry||0,rx||0,rz||0])}
@@ -428,7 +452,7 @@ function buildRoute(r){
    [['floor',0,gapFloor[i]],['ceil',CEIL_Y,gapCeil[i]]].forEach(function(side){
      if(side[2])return;
      var fl=side[0]==='floor',base=side[1],d=fl?1:-1;
-     var slab=new THREE.Mesh(slabGeo,fl?roadMat:mat(0xdff4ff));
+     var slab=new THREE.Mesh(slabGeo,fl?roadMat:mat(0x7fd0f2));
      slab.position.set(0,base+(fl?-.35:.35),z);world.add(slab);
      [-1,1].forEach(function(sd){
        if(fl)put('grass',sd*(ROAD_W/2-.45),base+d*.22,z,1,.5,1);
@@ -447,6 +471,7 @@ function buildRoute(r){
          .4+rnd()*.35,.22,.4+rnd()*.3,rnd()*3);}
      });
      put('stripe',0,base+d*.05,z,1,1,1);
+     if(i%2===0)put('arrow',0,base+d*.09,z,1,1,1,0,fl?-Math.PI/2:Math.PI/2,0);
      [-1.85,1.85].forEach(function(lx){for(var dsh=0;dsh<3;dsh++)
        put('dash',lx,base+d*.045,z-SEG/2+3.4+dsh*6.6,1,1,1);});
      for(var tf=0;tf<4&&fl;tf++){var tsd=rnd()<.5?-1:1;
@@ -550,7 +575,7 @@ function buildRoute(r){
      m.userData.chunkZ=-(+k*140+70);
      world.add(m);chunks.push(m);});}
  inst(new THREE.BoxGeometry(.95,.5,SEG),grassMat,L.grass);
- inst(new THREE.BoxGeometry(.5,.07,SEG*.5),accentMat,L.stripe);
+ inst(new THREE.BoxGeometry(.72,.07,SEG*.5),accentMat,L.stripe);
  inst(new THREE.BoxGeometry(.34,1.25,.34),woodMat,L.fence);
  inst(new THREE.BoxGeometry(.22,.22,SEG),woodMat,L.rail);
  inst(new THREE.SphereGeometry(.21,10,8),mat(B.flower),L.flower);
@@ -583,8 +608,9 @@ function buildRoute(r){
  inst(new THREE.ConeGeometry(1,1,9),basic(0xffffff),L.snowcap);
  inst(new THREE.BoxGeometry(.52,.6,SEG/4-.12),mat(0xe64545),L.curbR);
  inst(new THREE.BoxGeometry(.52,.6,SEG/4-.12),creamW,L.curbW);
- inst(new THREE.BoxGeometry(.34,.07,3.1),basic(0xffffff),L.dash);
- inst(new THREE.BoxGeometry(.16,.06,SEG),accentMat,L.edge);
+ inst(new THREE.BoxGeometry(.52,.07,3.4),basic(0xffc83d),L.dash);
+ inst(new THREE.BoxGeometry(.34,.06,SEG),accentMat,L.edge);
+ inst(new THREE.ConeGeometry(.85,2.4,4),basic(0xffe29a),L.arrow);
  inst(new THREE.ConeGeometry(.3,.75,7),canopy2Mat,L.tuft);
  inst(new THREE.BoxGeometry(.5,1.1,.5),mat(0xb85c4a),L.chimney);
  inst(new THREE.ConeGeometry(.55,1.6,8),canopyMat,L.vine);
@@ -623,33 +649,116 @@ function buildRoute(r){
    bird.position.set((rnd()-.5)*34,16+rnd()*9,-(60+ab*(r.length-140)/6));
    bird.userData={bird:true,phase:rnd()*6.28,baseY:bird.position.y,baseX:bird.position.x};
    world.add(bird);decor.push(bird);}
- /* collectible stars: golden octahedron gems with ink outline */
+ /* collectible stars: lines + arcs of 5 (coin-line allocation) */
  var starGeo=new THREE.OctahedronGeometry(.72);
  var starMat=basic(0xffd93d);
- for(var s2=0;s2<r.stars;s2++){
-   var sz=-(40+rnd()*(r.length-90)),ceil=rnd()<.42;
-   var st=new THREE.Mesh(starGeo,starMat);outlined(st,1.12);
-   var sring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.09,8,26),basic(0xfff3b0));
-   sring.rotation.x=Math.PI/2.4;st.add(sring);
-   st.position.set((Math.floor(rnd()*3)-1)*3.1,ceil?CEIL_Y-1.5:1.5,sz);
-   st.userData={type:'star',ceil:ceil,taken:false,baseY:st.position.y};
-   world.add(st);items.push(st);}
- /* obstacles: barrels, crates, cones — cartoon props, not grey blocks */
- for(var o=0;o<r.obstacles;o++){
-   var oz=-(90+rnd()*(r.length-150)),oceil=rnd()<.45;
-   var ob=new THREE.Group(),kind=o%3;
+ var starLines=Math.max(4,Math.round(r.stars/5));
+ for(var s2=0;s2<starLines;s2++){
+   var sz0=-(45+(s2+.5)*(r.length-110)/starLines+(rnd()-.5)*22);
+   var sceil=rnd()<.42,slane=Math.floor(rnd()*3)-1,arc=rnd()<.4;
+   for(var s3=0;s3<5;s3++){
+     var st=new THREE.Mesh(starGeo,starMat);outlined(st,1.12);
+     var sring=new THREE.Mesh(new THREE.TorusGeometry(1.05,.09,8,26),basic(0xfff3b0));
+     sring.rotation.x=Math.PI/2.4;st.add(sring);
+     var lift=arc?Math.sin(s3/4*Math.PI)*1.15:0;
+     st.position.set(slane*3.1,(sceil?CEIL_Y-1.5-lift:1.5+lift),sz0-s3*3.4);
+     st.userData={type:'star',ceil:sceil,taken:false,baseY:st.position.y};
+     world.add(st);items.push(st);}}
+ /* obstacles: patterned rows (1-2 per row, always a free lane),
+    8 kinds allocated from runner research: barrel, crate, cone,
+    striped barrier, rolling barrel, oil slick, roadblock, scaffold. */
+ function makeObstacle(kind,ceil){
+   var ob=new THREE.Group();
    if(kind===0){cyl(ob,.95,1.05,2,0,0,0,mat(0xc98a4b),true);
      cyl(ob,1.08,1.08,.28,0,.55,0,mat(0x8a5a33));cyl(ob,1.08,1.08,.28,0,-.55,0,mat(0x8a5a33));}
    else if(kind===1){box(ob,2,2,2,0,0,0,mat(0xe0aa5e),true);
      box(ob,2.08,.42,2.08,0,0,0,basic(accentHex));box(ob,.42,2.08,2.08,0,0,0,mat(0x8a5a33));}
-   else{var cone=new THREE.Mesh(new THREE.ConeGeometry(1.05,2.1,16),mat(0xff8a3d));
+   else if(kind===2){var cone=new THREE.Mesh(new THREE.ConeGeometry(1.05,2.1,16),mat(0xff8a3d));
      outlined(cone,1.05);ob.add(cone);
      cyl(ob,.72,.88,.42,0,-.25,0,creamW);cyl(ob,1.15,1.25,.22,0,-1,0,mat(0xff8a3d));}
-   var warn=sph(ob,.24,0,1.32,0,basic(0xff3b30),1,1,1,true);warn.name='warn';
-   cyl(ob,1.3,1.42,.2,0,-1.08,0,mat(0x2b2440));
-   ob.position.set((Math.floor(rnd()*3)-1)*3.1,oceil?CEIL_Y-1.05:1.05,oz);
-   if(oceil)ob.rotation.z=Math.PI;
-   ob.userData={type:'obstacle',ceil:oceil,hit:false};world.add(ob);items.push(ob);}
+   else if(kind===3){ /* striped barrier across the lane */
+     [-1.25,1.25].forEach(function(bx){box(ob,.34,2,.34,bx,0,0,darkMat,true);});
+     for(var bs=0;bs<4;bs++)box(ob,.78,.62,.22,-1.17+bs*.78,.62,0,
+       bs%2?creamW:mat(0xe64545),true);
+     box(ob,3.1,.3,.3,0,-.55,0,darkMat);}
+   else if(kind===4){ /* rolling barrel (moves across lanes) */
+     var rb=cyl(ob,1,1,1.7,0,0,0,mat(0x4a90d9),true);rb.rotation.z=Math.PI/2;
+     cyl(ob,1.04,1.04,.3,0,0,0,creamW).rotation.z=Math.PI/2;}
+   else if(kind===5){ /* oil slick: flat, slide not crash */
+     var oil=cyl(ob,1.45,1.6,.14,0,-.92,0,
+       new THREE.MeshBasicMaterial({color:0x241a3e,transparent:true,opacity:.88}));
+     sph(ob,.5,.4,-.82,.3,basic(0x8a6aff),1,.25,1);
+     sph(ob,.34,-.55,-.82,-.4,basic(0x6fe3ff),1,.25,1);}
+   else if(kind===6){ /* roadblock: stacked crates + sign */
+     box(ob,2.3,1.5,1.6,0,-.25,0,mat(0xe0aa5e),true);
+     box(ob,1.7,1.3,1.4,.15,1.05,0,mat(0xc98a4b),true);
+     box(ob,1.9,.62,.18,0,.35,-.85,mat(0xe64545),true);
+     box(ob,1.5,.34,.2,0,.35,-.88,creamW);}
+   else{ /* scaffold: posts + low bar, flip or dodge */
+     [-1.45,1.45].forEach(function(sx){cyl(ob,.2,.24,3.1,sx,.5,0,mat(0xffc83d),true);});
+     box(ob,3.3,.55,.5,0,1.35,0,mat(0xffc83d),true);
+     for(var ss=0;ss<4;ss++)box(ob,.6,.58,.54,-1.2+ss*.8,1.35,0,ss%2?darkMat:creamW);
+     sph(ob,.3,0,.75,0,basic(0xff3b30),1,1,1,true);}
+   var warn=sph(ob,.24,0,kind===5?-.45:1.85,0,basic(0xff3b30),1,1,1,true);warn.name='warn';
+   if(kind!==5)cyl(ob,1.3,1.42,.2,0,-1.08,0,mat(0x2b2440));
+   var ring=new THREE.Mesh(new THREE.TorusGeometry(kind>=3?1.75:1.5,.1,8,28),basic(0xff3b30));
+   ring.rotation.x=Math.PI/2;ring.position.y=-.98;ob.add(ring);
+   ob.userData={type:'obstacle',ceil:ceil,hit:false,kind:kind,counted:false,
+     w:(kind===3||kind===6||kind===7)?2.05:1.75,
+     move:kind===4,baseX:0,phase:rnd()*6.28};
+   return ob;}
+ var obsRows=Math.max(8,Math.round(r.obstacles*.62));
+ for(var o=0;o<obsRows;o++){
+   var oz=-(95+(o+.5)*(r.length-190)/obsRows+(rnd()-.5)*16);
+   var oceil=rnd()<.46;
+   var lanes=[-1,0,1].sort(function(){return rnd()-.5});
+   var nObs=(o>2&&rnd()<.55)?2:1;
+   for(var oi=0;oi<nObs;oi++){
+     var kind=Math.floor(rnd()*8);
+     var ob=makeObstacle(kind,oceil);
+     ob.position.set(lanes[oi]*3.1,oceil?CEIL_Y-1.05:1.05,oz+(oi?rnd()*4-2:0));
+     ob.userData.baseX=ob.position.x;
+     if(oceil)ob.rotation.z=Math.PI;
+     world.add(ob);items.push(ob);}}
+ /* power-ups: nitro / magnet / shield / x2 / heart (runner allocation) */
+ var puKinds=['nitro','magnet','shield','multi','nitro','heart'];
+ var puCount=Math.max(5,Math.floor(r.length/210));
+ for(var pu=0;pu<puCount;pu++){
+   var pk2=puKinds[pu%puKinds.length],pceil=pu%2===1;
+   var pg=new THREE.Group();
+   if(pk2==='nitro'){cyl(pg,.55,.62,1.5,0,0,0,mat(0xff5e3a),true);
+     var flame=new THREE.Mesh(new THREE.ConeGeometry(.42,1,12),basic(0xffc83d));
+     flame.position.y=1.2;outlined(flame,1.05);pg.add(flame);
+     box(pg,1.16,.4,1.16,0,-.2,0,creamW);}
+   else if(pk2==='magnet'){var mg=new THREE.Mesh(new THREE.TorusGeometry(.72,.3,10,20,Math.PI),mat(0xe64545));
+     outlined(mg,1.05);mg.rotation.z=Math.PI;pg.add(mg);
+     box(pg,.55,.6,.55,-.72,-.25,0,creamW,true);box(pg,.55,.6,.55,.72,-.25,0,creamW,true);}
+   else if(pk2==='shield'){sph(pg,.85,0,0,0,
+       new THREE.MeshBasicMaterial({color:0x6fe3ff,transparent:true,opacity:.55}),1,1,1,true);
+     sph(pg,.42,0,0,0,mat(0x2bb3a3),1,1.15,.7,true);}
+   else if(pk2==='multi'){box(pg,1.25,1.25,.5,0,0,0,mat(0xffc83d),true);
+     box(pg,.85,.28,.56,0,.22,0,basic(0x7a2d5e));box(pg,.28,.85,.56,0,-.1,0,basic(0x7a2d5e));}
+   else{sph(pg,.55,-.34,.3,0,mat(0xff5a8a),1,1,1,true);
+     sph(pg,.55,.34,.3,0,mat(0xff5a8a),1,1,1,true);
+     var hcone=new THREE.Mesh(new THREE.ConeGeometry(.72,1.1,14),mat(0xff5a8a));
+     hcone.position.y=-.45;hcone.rotation.z=Math.PI;outlined(hcone,1.05);pg.add(hcone);}
+   var pring=new THREE.Mesh(new THREE.TorusGeometry(1.25,.1,8,28),basic(0xffffff));
+   pring.rotation.x=Math.PI/2.3;pg.add(pring);
+   pg.position.set((Math.floor(rnd()*3)-1)*3.1,pceil?CEIL_Y-1.7:1.7,
+     -(150+(pu+.5)*(r.length-260)/puCount));
+   pg.userData={type:'powerup',kind:pk2,ceil:pceil,taken:false,baseY:pg.position.y};
+   world.add(pg);items.push(pg);}
+ /* nitro boost pads on the road surface */
+ var padCount=Math.max(3,Math.floor(r.length/300));
+ for(var pd=0;pd<padCount;pd++){
+   var pdceil=pd%2===1,pdg=new THREE.Group();
+   for(var ch=0;ch<3;ch++){
+     var chev=box(pdg,2.2,.14,.75,0,0,ch*1.05-1.05,basic(ch===1?0xffc83d:0xff5e3a));
+     chev.rotation.y=0;}
+   pdg.position.set((pd%3-1)*3.1,pdceil?CEIL_Y-.1:.1,
+     -(220+(pd+.5)*(r.length-380)/padCount));
+   pdg.userData={type:'boostpad',ceil:pdceil,taken:false};
+   world.add(pdg);items.push(pdg);}
  /* the package pickup */
  var pk=new THREE.Group();
  box(pk,1.5,1.3,1.5,0,0,0,mat(0xffc83d),true);
@@ -682,7 +791,7 @@ function buildRoute(r){
 }
 /* ---------- game state ---------- */
 var state='logo',routeIdx=0,gaps=null;
-var P={x:0,z:6,y:0,vy:0,ceil:false,flipT:1,flipFrom:0,speed:0,steer:0,hearts:3,stars:0,hasPkg:false,damage:0,time:0,invuln:0,finished:false,bump:0,bumpCd:0,barrierWarned:false};
+var P={x:0,z:6,y:0,vy:0,ceil:false,flipT:1,flipFrom:0,speed:0,steer:0,hearts:3,stars:0,hasPkg:false,damage:0,time:0,invuln:0,finished:false,bump:0,bumpCd:0,barrierWarned:false,nitro:40,nitroHeld:false,nitroOn:false,shield:0,magnetT:0,multiT:0,slideT:0,boostT:0,combo:0,roll:0,rollFrom:0,rollTo:0,shake:0,introT:0};
 /* Barrier collision: curb centre at ROAD_W/2-.35, .52 wide, inner face 4.89.
    Truck widest point (fender) ~1.68 from centre; yaw swings corners further.
    Old clamp ROAD_W/2-1.3=4.2 let the body sink ~0.8 into the barrier. */
@@ -695,13 +804,16 @@ function startRoute(idx){
  routeIdx=idx;var r=D.routes[idx];
  gaps=buildRoute(r);
  P={x:0,z:6,y:0,vy:0,ceil:false,flipT:1,flipFrom:0,speed:0,steer:0,hearts:3+Math.min(2,Math.floor(upVal('armor'))),
-    stars:0,hasPkg:false,damage:0,time:0,invuln:0,finished:false,bump:0,bumpCd:0,barrierWarned:false};
+    stars:0,hasPkg:false,damage:0,time:0,invuln:0,finished:false,bump:0,bumpCd:0,barrierWarned:false,
+    nitro:40,nitroHeld:false,nitroOn:false,shield:0,magnetT:0,multiT:0,slideT:0,boostT:0,combo:0,
+    roll:0,rollFrom:0,rollTo:0,shake:0,introT:1.5};
+ camera.fov=64;camera.updateProjectionMatrix();
  truck.position.set(0,0,6);truck.rotation.set(0,0,0);
- camera.position.set(0,4.6,17.5);camera.up.set(0,1,0);camera.lookAt(0,1.6,-8);
+ camera.position.set(-6.5,3,15.5);camera.up.set(0,1,0);camera.lookAt(0,1.8,-10);
  $('hudRoute').textContent='📦 '+r.name;
  show('hud');state='play';
  toast(r.name+' — deliver the package! 🏁');
- if(idx===0)prompt('◀ ▶ steer · collect ⭐ stars',4200);
+ if(idx===0)prompt('◀ ▶ steer · ⭐ stars fill 🔥 NITRO (hold SHIFT / NITRO)',4600);
  if(AU&&save.sound){try{AU.engine(true)}catch(e){}}
  updateHud();
 }
@@ -719,11 +831,15 @@ function updateHud(){$('hudStars').textContent='⭐ '+P.stars+(P.hasPkg?'  📦'
  $('progFill').style.width=clamp((-P.z)/route.length*100,0,100)+'%'}
 function flip(){
  if(state!=='play'||P.finished)return;
- P.ceil=!P.ceil;P.flipFrom=P.y;P.flipT=0;sfx('flip');
- toast(P.ceil?'🌀 GRAVITY FLIPPED — sky road!':'🌀 GRAVITY FLIPPED — city road!');
+ P.ceil=!P.ceil;P.flipFrom=P.y;P.flipT=0;
+ P.rollFrom=P.roll;P.rollTo=P.ceil?Math.PI:0;sfx('flip');
+ toast(P.ceil?'🌀 WORLD FLIPPED — sky road is now below you!':'🌀 WORLD FLIPPED — city road is back below you!');
 }
 function hurt(why){
  if(P.invuln>0||P.finished)return;
+ P.shake=.55;P.combo=0;
+ if(why==='crash'&&P.shield>0){P.shield=0;P.invuln=1.6;P.speed*=.7;sfx('package');
+   toast('🛡 Shield saved you!');updateHud();return;}
  P.hearts--;P.damage++;P.invuln=1.6;P.speed*=.45;sfx('crash');
  toast(why==='fall'?'😵 You fell into the sky!':'💥 Crash! Package rattled!');
  if(P.hearts<=0){finish(false)}updateHud();
@@ -834,14 +950,21 @@ function applyPaint(){var p=D.paints[save.paint];if(p)paintMat.color.set(p.color
 /* ---------- input ---------- */
 addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;
  if(e.key===' '){e.preventDefault();if(state==='play')flip()}
+ if(e.key==='Shift'||e.key.toLowerCase()==='n')P.nitroHeld=true;
  if(e.key==='Enter'&&state==='lobby')startRoute(routeIdx);});
-addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false});
+addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;
+ if(e.key==='Shift'||e.key.toLowerCase()==='n')P.nitroHeld=false;});
 function bindHold(id,val){var el=$(id);
  var on=function(e){e.preventDefault();touchSteer=val},off=function(e){e.preventDefault();if(touchSteer===val)touchSteer=0};
  el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);
  el.addEventListener('mousedown',on);el.addEventListener('mouseup',off);el.addEventListener('mouseleave',off);}
 bindHold('btnL',-1);bindHold('btnR',1);
 $('btnFlip').addEventListener('click',function(){audioInit();flip()});
+(function(){var el=$('btnNitro');
+ var on=function(e){e.preventDefault();audioInit();P.nitroHeld=true};
+ var off=function(e){e.preventDefault();P.nitroHeld=false};
+ el.addEventListener('touchstart',on,{passive:false});el.addEventListener('touchend',off);
+ el.addEventListener('mousedown',on);el.addEventListener('mouseup',off);el.addEventListener('mouseleave',off);})();
 $('btnPause').onclick=function(){if(state==='play'){state='pause';if(AU)try{AU.engine(false)}catch(e){}
   toast('⏸ Paused — tap DELIVER in lobby to resume route');show('lobby');state='lobby'}};
 $('deliverBtn').onclick=function(){audioInit();sfx('click');startRoute(routeIdx)};
@@ -915,7 +1038,12 @@ function animate(){
    if(it.userData.type==='obstacle'&&!it.userData.hit){
      var wn=it.getObjectByName('warn');
      if(wn)wn.scale.setScalar(1+Math.max(0,Math.sin(t*7+it.position.z))*.45);}
-   if(it.userData.type==='package'&&!it.userData.taken){it.rotation.y+=dt*1.6;it.position.y=1.8+Math.sin(t*2.6)*.25}});
+   if(it.userData.type==='package'&&!it.userData.taken){it.rotation.y+=dt*1.6;it.position.y=1.8+Math.sin(t*2.6)*.25}
+   if(it.userData.type==='powerup'&&!it.userData.taken){it.rotation.y+=dt*2.6;
+     it.position.y=it.userData.baseY+Math.sin(t*3.4+it.position.z)*(it.userData.ceil?-.22:.22)}
+   if(it.userData.type==='obstacle'&&it.userData.move&&!it.userData.hit){
+     it.position.x=clamp(it.userData.baseX+Math.sin(t*1.35+it.userData.phase)*3.1,-3.1,3.1);
+     it.rotation.x+=dt*2.2;}});
  var antBall=truckBody.getObjectByName('antBall');
  if(antBall)antBall.scale.setScalar(1+Math.sin(t*5)*.18);
  if(state==='poster'){
@@ -935,10 +1063,21 @@ function animate(){
  }
  if(state==='play'&&!P.finished){
    P.time+=dt;P.invuln=Math.max(0,P.invuln-dt);
-   var maxSpeed=24+upVal('engine')*2.2;
-   P.speed=lerp(P.speed,maxSpeed,dt*.55);
+   P.magnetT=Math.max(0,P.magnetT-dt);P.multiT=Math.max(0,P.multiT-dt);
+   P.slideT=Math.max(0,P.slideT-dt);P.boostT=Math.max(0,P.boostT-dt);
+   P.introT=Math.max(0,P.introT-dt);P.shake=Math.max(0,P.shake-dt*1.8);
+   P.nitroOn=P.nitroHeld&&P.nitro>0;
+   if(P.nitroOn)P.nitro=Math.max(0,P.nitro-dt*30);
+   else P.nitro=Math.min(100,P.nitro+dt*2.2);
+   var maxSpeed=(24+upVal('engine')*2.2)*(P.nitroOn?1.55:1)*(P.boostT>0?1.3:1);
+   P.speed=lerp(P.speed,maxSpeed,dt*(P.nitroOn?1.6:.55));
+   nitroFlames.forEach(function(fl,i){fl.visible=P.nitroOn||P.boostT>0;
+     if(fl.visible)fl.scale.set(1,1,.85+Math.sin(t*34+i*2)*.3);});
+   shieldBubble.visible=P.shield>0;
+   if(shieldBubble.visible)shieldBubble.scale.setScalar(1+Math.sin(t*5)*.05);
    var steer=touchSteer+((keys['arrowleft']||keys['a'])?-1:0)+((keys['arrowright']||keys['d'])?1:0);
-   P.steer=lerp(P.steer,clamp(steer,-1,1),Math.min(1,dt*11));
+   if(P.ceil)steer=-steer; /* camera rolled 180: keep screen-left/right honest */
+   P.steer=lerp(P.steer,clamp(steer,-1,1)*(P.slideT>0?-.55:1),Math.min(1,dt*(P.slideT>0?4:11)));
    var limX=maxTruckX(P.steer),rawX=P.x+P.steer*(13+upVal('tires'))*dt;
    P.x=clamp(rawX,-limX,limX);
    P.bumpCd=Math.max(0,P.bumpCd-dt);P.bump=Math.max(0,P.bump-dt*3.2);
@@ -953,25 +1092,41 @@ function animate(){
    P.flipT=clamp(P.flipT+dt*1.5,0,1);
    var ease=P.flipT*P.flipT*(3-2*P.flipT);
    P.y=lerp(P.flipFrom,targetY,ease);
-   if(P.flipT>=1)P.y=targetY;
+   P.roll=lerp(P.rollFrom,P.rollTo,ease);
+   if(P.flipT>=1){P.y=targetY;P.roll=P.rollTo}
    truck.position.set(P.x,P.y,P.z);
-   truck.rotation.z=lerp(truck.rotation.z,P.ceil?Math.PI:0,Math.min(1,dt*6));
+   truck.rotation.z=P.roll;
    truck.rotation.y=-P.steer*.2;
    truckBody.rotation.z=-P.steer*.13+(P.x>0?-1:1)*P.bump*.07;
    truckBody.position.y=Math.abs(Math.sin(t*13))*.05*(P.speed/maxSpeed)+P.bump*.09;
    truckBody.userData.wheels.forEach(function(w){w.rotation.x-=P.speed*dt/.52});
    var pkgMesh=truckBody.getObjectByName('pkg');
    if(pkgMesh){var sc=P.hasPkg?1.25:1;pkgMesh.scale.setScalar(lerp(pkgMesh.scale.x,sc,dt*4))}
-   /* camera follows, rolls with gravity */
-   /* Camera never rolls: bawah selalu kota, atas selalu langit.
-      On the sky road the truck drives upside-down at the top of the
-      screen with the city spread out below it. */
-   var camY=P.ceil?CEIL_Y-5.4:4.6;
-   camera.position.x=lerp(camera.position.x,P.x*.72,dt*4);
-   camera.position.y=lerp(camera.position.y,camY,dt*3.2);
-   camera.position.z=P.z+11.5;
-   camera.up.set(0,1,0);
-   camera.lookAt(P.x*.9,P.ceil?CEIL_Y-2.4:1.6,P.z-14);
+   /* Cinematic camera, gameplay readable:
+      - higher + further back so the road ahead is never hidden by the truck
+      - camera rolls WITH the flip (up vector turns over), so after a flip
+        the sky road is below the truck on screen and the truck stays
+        upright — top becomes bottom, bottom becomes top
+      - FOV widens with speed/nitro, gentle sway + steer look-ahead,
+        crash shake, opening crane swoop; all clamped for readability */
+   var blend=P.roll/Math.PI;
+   var camY=lerp(7.4,7.6,blend),lookY=lerp(1.8,CEIL_Y-1.8,blend);
+   var sway=Math.sin(t*.7)*.35-P.steer*.85;
+   var camTX=P.x*.6+sway,camTY=camY,camTZ=P.z+15;
+   if(P.introT>0){var ik=1-P.introT/1.5,ie=ik*ik*(3-2*ik);
+     camTX=lerp(-6.5,camTX,ie);camTY=lerp(3,camTY,ie);camTZ=lerp(P.z+9.5,camTZ,ie);}
+   if(P.introT>0){camera.position.x=camTX;camera.position.y=camTY;}
+   else{camera.position.x=lerp(camera.position.x,camTX,Math.min(1,dt*5));
+   camera.position.y=lerp(camera.position.y,camTY,Math.min(1,dt*3.6));}
+   camera.position.z=camTZ;
+   if(P.shake>0){camera.position.x+=(Math.random()-.5)*P.shake*.7;
+     camera.position.y+=(Math.random()-.5)*P.shake*.7;}
+   camera.up.set(Math.sin(P.roll),Math.cos(P.roll),0);
+   camera.lookAt(P.x*.88+P.steer*1.1,lookY,P.z-18);
+   var targetFov=64+clamp(P.speed/38,0,1)*5+(P.nitroOn?9:0)+(P.boostT>0?5:0);
+   if(Math.abs(camera.fov-targetFov)>.05){
+     camera.fov=lerp(camera.fov,targetFov,Math.min(1,dt*4));
+     camera.updateProjectionMatrix();}
    glow.position.set(P.x,P.y+(P.ceil?-2.5:2.5),P.z-2);
    if(AU&&save.sound){try{AU.engine(true,P.speed/maxSpeed)}catch(e){}}
    /* tutorial prompts route 1 */
@@ -990,21 +1145,52 @@ function animate(){
      }
    }
    /* items */
-   var magnetR=2.1+upVal('magnet');
+   var magnetR=2.1+upVal('magnet')+(P.magnetT>0?5.5:0);
    for(var i=0;i<items.length;i++){var it=items[i],u=it.userData;
      if(u.taken||u.hit)continue;
      var dz=Math.abs(it.position.z-P.z),dx=Math.abs(it.position.x-P.x);
      var sameSide=(u.ceil===P.ceil)||P.flipT<1;
      if(u.type==='star'&&dz<magnetR&&dx<magnetR&&sameSide){
-       u.taken=true;it.visible=false;P.stars++;sfx('pickup');updateHud();}
+       u.taken=true;it.visible=false;P.stars+=P.multiT>0?2:1;
+       P.nitro=Math.min(100,P.nitro+2.5);sfx('pickup');updateHud();}
      else if(u.type==='package'&&dz<2.6&&dx<2.6){
        u.taken=true;it.visible=false;P.hasPkg=true;sfx('package');
        toast('📦 Package aboard! It feels warm… like a tiny sun.');updateHud();}
-     else if(u.type==='obstacle'&&dz<1.7&&dx<1.8&&u.ceil===P.ceil&&P.flipT>=1){
-       u.hit=true;hurt('crash');}
+     else if(u.type==='powerup'&&dz<2.5&&dx<2.5&&sameSide){
+       u.taken=true;it.visible=false;sfx('package');
+       if(u.kind==='nitro'){P.nitro=100;toast('🔥 NITRO FULL! Hold SHIFT / NITRO!');}
+       else if(u.kind==='magnet'){P.magnetT=8;toast('🧲 Star magnet!');}
+       else if(u.kind==='shield'){P.shield=1;toast('🛡 Shield up — one crash forgiven!');}
+       else if(u.kind==='multi'){P.multiT=10;toast('✖2 Stars doubled!');}
+       else{P.hearts=Math.min(5,P.hearts+1);toast('💛 +1 heart!');}
+       updateHud();}
+     else if(u.type==='boostpad'&&dz<2&&dx<2&&u.ceil===P.ceil&&P.flipT>=1){
+       u.taken=true;P.boostT=1.6;P.nitro=Math.min(100,P.nitro+35);
+       P.shake=Math.max(P.shake,.18);sfx('flip');toast('🚀 BOOST PAD!');}
+     else if(u.type==='obstacle'){
+       if(dz<1.7&&dx<(u.w||1.75)&&u.ceil===P.ceil&&P.flipT>=1){
+         u.hit=true;
+         if(u.kind===5){P.slideT=1.25;P.combo=0;sfx('crash');
+           toast('🛢 Oil slick! Steering slides!');}
+         else hurt('crash');}
+       else if(!u.counted&&it.position.z>P.z+2&&u.ceil===P.ceil&&P.flipT>=1){
+         u.counted=true;
+         if(dx>=(u.w||1.75)&&dx<3.6&&P.invuln<=0){
+           P.combo++;P.nitro=Math.min(100,P.nitro+7);P.shake=Math.max(P.shake,.1);
+           if(P.combo%5===0){P.stars+=5;toast('😱 Near miss ×'+P.combo+' — +5 ⭐!');}
+           else toast('😱 Near miss ×'+P.combo+'!');
+           sfx('click');updateHud();}}}
    }
    if(-P.z>=route.length-2)finish(true);
-   $('speedPill').textContent='🚚 '+Math.round(P.speed*3.6)+' km/h'+(P.ceil?' · 🌀 sky road':' · 🏙 city road');
+   $('speedPill').textContent='🚚 '+Math.round(P.speed*3.6)+' km/h'+(P.nitroOn?' 🔥':'')+(P.combo>1?' · 😱×'+P.combo:'');
+   $('nitroFill').style.width=P.nitro+'%';
+   $('gravPill').textContent=P.ceil?'🌀 SKY ROAD — world flipped ▲':'🏙 CITY ROAD ▼';
+   var pp='';
+   if(P.shield>0)pp+='<span class="pill">🛡 Shield</span>';
+   if(P.magnetT>0)pp+='<span class="pill">🧲 '+P.magnetT.toFixed(0)+'s</span>';
+   if(P.multiT>0)pp+='<span class="pill">✖2 '+P.multiT.toFixed(0)+'s</span>';
+   if(P.slideT>0)pp+='<span class="pill">🛢 Sliding!</span>';
+   $('powerPills').innerHTML=pp;
    updateHud();
  }
  renderer.render(scene,camera);
@@ -1024,12 +1210,12 @@ var load=0,loadInt=setInterval(function(){load+=Math.random()*26+12;
        routeIdx=clamp(parseInt(q.get('poster'))||0,0,D.routes.length-1);gaps=buildRoute(D.routes[routeIdx]);
        ['logo','prologue','lobby','garage','settings','hud','result'].forEach(function(id){$(id).classList.add('hidden')});
        $('fsBtn').style.display='none';$('vignette').style.display='none';}
-     else if(q.get('play')!==null){routeIdx=clamp(parseInt(q.get('play'))||0,0,D.routes.length-1);startRoute(routeIdx);if(q.get('flip'))setTimeout(function(){flip();if(q.get('snap')){P.y=CEIL_Y;P.flipT=1;truck.position.set(P.x,CEIL_Y,P.z);truck.rotation.z=Math.PI;camera.position.set(0,CEIL_Y-5.4,P.z+11.5)}},900)}
+     else if(q.get('play')!==null){routeIdx=clamp(parseInt(q.get('play'))||0,0,D.routes.length-1);startRoute(routeIdx);if(q.get('flip'))setTimeout(function(){flip();if(q.get('snap')){P.y=CEIL_Y;P.flipT=1;truck.position.set(P.x,CEIL_Y,P.z);truck.rotation.z=Math.PI;P.introT=0;P.roll=Math.PI;P.rollFrom=Math.PI;P.rollTo=Math.PI;camera.position.set(0,7.6,P.z+15);camera.up.set(0,-1,0);camera.lookAt(0,CEIL_Y-1.8,P.z-18)}},900)}
      else if(q.get('skip')||save.seenPrologue){show('lobby');state='lobby'}
      else showPrologue()},420);}},260);
 /* debug/QC hooks */
 window.__postman={state:function(){return state},start:startRoute,flip:flip,
- pos:function(){return{x:P.x,y:P.y,z:P.z,ceil:P.ceil,stars:P.stars,hearts:P.hearts,hasPkg:P.hasPkg,steer:P.steer,speed:P.speed}},
+ pos:function(){return{x:P.x,y:P.y,z:P.z,ceil:P.ceil,stars:P.stars,hearts:P.hearts,hasPkg:P.hasPkg,steer:P.steer,speed:P.speed,nitro:P.nitro,shield:P.shield,combo:P.combo,roll:P.roll,fov:camera.fov}},
  barrier:function(){return{inner:BARRIER_INNER,truckHalf:TRUCK_HALF,maxX:maxTruckX(1),edgeAtMax:maxTruckX(1)+TRUCK_HALF*Math.cos(.2)+TRUCK_LEN_HALF*Math.sin(.2)}},
  save:function(){return save},finish:finish,
  snap:function(){renderer.render(scene,camera);return renderer.domElement.toDataURL('image/jpeg',.72)}};

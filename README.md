@@ -130,3 +130,37 @@ Or open `index.html` directly in a browser — everything is local
   `qc/lobby-city-sky.png`, `qc/poster-cover.png`. Headless SwiftShader
   screenshots, no console errors beyond the ReadPixels performance note;
   real-phone FPS on the realme C53 still unverified.
+
+## Polish pass 2 Jan 2027 siang (Zulfan: jalan ketutupan truck, flip, obstacle, nitro, kamera)
+
+Research allocated from endless/gravity runners (Subway Surfers, Temple Run,
+Gravity Runner): coin/star lines, magnet, shield (hoverboard-style one-crash
+save), x2 multiplier, boost, near-miss combo, patterned obstacle rows that
+always leave a free lane, and power-ups that change how you move.
+
+- **Road readable**: camera higher + further back (z+15), truck scaled 0.86,
+  gold lane dashes, wider centre stripe/edge lines, direction arrows on both
+  roads, red warning rings under every obstacle, blue sky-road slab.
+- **Flip turns the world over**: camera rolls with the flip (up vector
+  rotates 180), so after flipping the sky road is BELOW the truck on screen,
+  the city is above, and the truck stays upright — top becomes bottom,
+  bottom becomes top. Steering is inverted internally on the sky road so
+  screen-left/right stay honest. Gravity pill HUD: CITY ROAD / SKY ROAD.
+- **Cinematic camera, clamped readable**: opening crane swoop (1.5 s),
+  FOV widens with speed + nitro, gentle sway, steer look-ahead, crash /
+  near-miss shake. No roll except the flip itself.
+- **Obstacles 8 kinds, ~2x counts** (routes.js 20-66): barrel, crate, cone,
+  striped barrier, rolling barrel (crosses lanes), oil slick (steering
+  slides, no heart loss), roadblock, scaffold. Patterned rows of 1-2 with
+  a guaranteed free lane, on floor and sky roads.
+- **Nitro + support elements**: nitro meter (stars/boost pads refill, hold
+  SHIFT/N or NITRO button, exhaust flames, FOV kick), boost pads, and
+  pickups — nitro canister, star magnet, shield bubble, x2 stars, +1 heart.
+  Near-miss combo fills nitro, +5 stars every x5. Star lines/arcs of 5.
+- Premium fonts unchanged (Luckiest Guy title/buttons, Fredoka HUD),
+  Cartoon 3D toon shading + outlines unchanged.
+- QC: node --check OK; headless Chromium screenshots
+  `qc/polish-lobby.png`, `qc/polish-gameplay-floor.png`,
+  `qc/polish-gameplay-flipped.png`, `qc/polish-gameplay-route6.png`
+  (nitro verified: speed/FOV up, meter drains), no console/page errors.
+  Real-phone FPS/feel on realme C53 still unverified.

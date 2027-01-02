@@ -15,7 +15,7 @@ window.POSTMAN_DATA = {
       accent: "#3a9ad9",
       length: 900,
       stars: 24,
-      obstacles: 10,
+      obstacles: 20,
       gaps: 2,
       rewardStars: 30,
       desc: "Deliver the first letter across a frozen ring where the road sparkles like broken glass."
@@ -31,7 +31,7 @@ window.POSTMAN_DATA = {
       accent: "#ff2e88",
       length: 1100,
       stars: 30,
-      obstacles: 16,
+      obstacles: 28,
       gaps: 3,
       rewardStars: 45,
       desc: "Race through a city that never sleeps, where every sign points somewhere impossible."
@@ -47,7 +47,7 @@ window.POSTMAN_DATA = {
       accent: "#2e8b8b",
       length: 1300,
       stars: 36,
-      obstacles: 18,
+      obstacles: 32,
       gaps: 4,
       rewardStars: 60,
       desc: "Cross a golden desert where giant whales swim slowly through the dunes."
@@ -63,7 +63,7 @@ window.POSTMAN_DATA = {
       accent: "#ffd166",
       length: 1500,
       stars: 42,
-      obstacles: 22,
+      obstacles: 38,
       gaps: 5,
       rewardStars: 80,
       desc: "Drive beneath the waves on a road of coral, watched by fish that glow like lanterns."
@@ -79,7 +79,7 @@ window.POSTMAN_DATA = {
       accent: "#ff8fab",
       length: 1700,
       stars: 48,
-      obstacles: 26,
+      obstacles: 44,
       gaps: 6,
       rewardStars: 105,
       desc: "Weave between towering mushrooms that breathe soft light into the dark."
@@ -95,7 +95,7 @@ window.POSTMAN_DATA = {
       accent: "#ffd93d",
       length: 1900,
       stars: 54,
-      obstacles: 30,
+      obstacles: 50,
       gaps: 8,
       rewardStars: 135,
       desc: "Deliver mail on the sky road above the rooftops, where the whole city waves from below."
@@ -111,7 +111,7 @@ window.POSTMAN_DATA = {
       accent: "#ff6b35",
       length: 2150,
       stars: 62,
-      obstacles: 36,
+      obstacles: 58,
       gaps: 9,
       rewardStars: 175,
       desc: "Circle a sleeping volcano on a road of black glass, one heartbeat above the fire."
@@ -127,7 +127,7 @@ window.POSTMAN_DATA = {
       accent: "#f4f1de",
       length: 2400,
       stars: 72,
-      obstacles: 40,
+      obstacles: 66,
       gaps: 11,
       rewardStars: 240,
       desc: "Make the final delivery around the Moon, where the little sun is waiting for its letter."
